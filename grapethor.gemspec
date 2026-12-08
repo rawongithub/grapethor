@@ -25,7 +25,7 @@ Gem::Specification.new do |spec|
       "public gem pushes."
   end
 
-  spec.required_ruby_version = '>= 2.5.3'
+  spec.required_ruby_version = '>= 3.2'
 
   # Specify which files should be added to the gem when it is released.
   # The `git ls-files -z` loads the files in the RubyGem that have been added into git.
@@ -37,7 +37,7 @@ Gem::Specification.new do |spec|
   spec.require_paths = ["lib"]
 
   spec.add_dependency "thor", "~> 1.0.1"
-  spec.add_dependency "activesupport", ">= 5.2", "< 8.0"
+  spec.add_dependency "activesupport", ">= 8.0.5.2", "< 8.1"
 
   spec.add_development_dependency "bundler", "~> 2.0"
   spec.add_development_dependency "rake", "~> 13.0"
