@@ -57,7 +57,7 @@ module Grapethor
 
     class_option :server,    aliases: '-s',
                              type: :string,
-                             default: 'thin',
+                             default: 'puma',
                              enum: %w[thin puma],
                              desc: 'Preconfigure web server'
 
@@ -150,8 +150,8 @@ module Grapethor
         apache2: '[Apache-2.0 License](https://opensource.org/licenses/Apache-2.0)',
         freebsd: '[FreeBSD License](https://opensource.org/licenses/BSD-2-Clause)',
         newbsd:  '[New BSD License](https://opensource.org/licenses/BSD-3-Clause)',
-        gpl2:    '[GPL-3.0 License](https://opensource.org/licenses/GPL-2.0)',
-        gpl3:    '[GPL-2.0 License](https://opensource.org/licenses/GPL-3.0)',
+        gpl2:    '[GPL-2.0 License](https://opensource.org/licenses/GPL-2.0)',
+        gpl3:    '[GPL-3.0 License](https://opensource.org/licenses/GPL-3.0)',
         mpl2:    '[MPL-2.0 License](https://opensource.org/licenses/MPL-2.0)',
         cddl1:   '[CDDL-1.0 License](https://opensource.org/licenses/CDDL-1.0)',
         epl1:    '[EPL-1.0 License](https://opensource.org/licenses/EPL-1.0)'
