@@ -1,0 +1,20 @@
+name: Security fix validation
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.4'
+          bundler: '2.6.9'
+      - run: bundle _2.6.9_ update activesupport --bundler
+      - run: bundle _2.6.9_ exec rake test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: resolved-lockfile
+          path: Gemfile.lock
