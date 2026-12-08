@@ -1,5 +1,6 @@
 require 'bigdecimal'
 require 'date'
+require 'yaml'
 
 module Grapethor
   module Utils
@@ -89,9 +90,13 @@ module Grapethor
 
     def config_filename(app_path)
       begin
-        YAML.load(File.read(File.join(app_path, CONFIG_FILENAME)))
+        config = YAML.safe_load(File.read(File.join(app_path, CONFIG_FILENAME)))
+        raise Thor::Error, 'Invalid configuration: expected a mapping' unless config.is_a?(Hash)
+        config
       rescue Errno::ENOENT, Errno::EACCES
-        say "\n ERROR: Config file not found. Try grapethor command with -p, [--path=PATH] option."
+        raise Thor::Error, "Config file not found or unreadable. Use --path=PATH."
+      rescue Psych::Exception => e
+        raise Thor::Error, "Invalid YAML configuration: #{e.message}"
       end
     end
 
