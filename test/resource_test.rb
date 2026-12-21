@@ -27,7 +27,7 @@ describe Grapethor::Resource do
       system "#{@grapethor_exe} resource #{@resource_name} -v nonexistent"
     end.join('')
 
-    assert_equal out, cmd
+    assert_equal out, cmd.gsub(" => ", "=>")
   end
 
 
@@ -49,7 +49,7 @@ describe Grapethor::Resource do
       end
     end.join('')
 
-    assert_equal out, cmd
+    assert_equal out, cmd.gsub(" => ", "=>")
   end
 
 

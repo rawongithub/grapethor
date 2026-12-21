@@ -11,4 +11,4 @@ esac
 done
 
 echo "Starting <%= app_name %> application server..."
-bundle exec rackup -p ${PORT:-9292}
+exec bundle exec rackup -s <%= app_server %> --host 127.0.0.1 -p "${PORT:-9292}"

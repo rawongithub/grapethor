@@ -1,8 +1,9 @@
 Commands:
   grapethor api VERSION               # Creates new API within application
   grapethor endpoint RESOURCE [NAME]  # Creates new Endpoint within API
-  grapethor help [COMMAND]            # Describe available commands or one specific command
+  grapethor help [COMMAND]            # Describe available commands or one sp...
   grapethor new NAME                  # Creates new Grape application
   grapethor resource NAME             # Creates new Resource within API
+  grapethor tree                      # Print a tree of all available commands
   grapethor version                   # Displays Grapethor version
 

@@ -1,7 +1,7 @@
 
 Creating new application...
 arguments: {"name"=>"TestApp"}
-options: {"path"=>".", "prefix"=>"api", "db"=>"sqlite", "orm"=>"activerecord", "server"=>"thin", "test"=>"minitest", "docker"=>true, "license"=>"mit", "ruby"=>"2.5.3", "swagger"=>true}
+options: {"path"=>".", "prefix"=>"api", "db"=>"sqlite", "orm"=>"activerecord", "server"=>"puma", "test"=>"minitest", "docker"=>true, "license"=>"mit", "ruby"=>"RUBY_VERSION", "swagger"=>true}
 
       create  TestApp
       create  TestApp/.gitignore

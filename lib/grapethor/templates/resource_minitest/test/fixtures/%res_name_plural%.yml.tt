@@ -1,9 +1,9 @@
 one:
 <% res_attrs.each do |name, type| -%>
-  <%= name %>: <%= sample_value(type) %>
+  <%= name %>: <%= sample_value(type, true) %>
 <% end -%>
 
 two:
 <% res_attrs.each do |name, type| -%>
-  <%= name %>: <%= sample_value(type) %>
+  <%= name %>: <%= sample_value(type, true) %>
 <% end -%>

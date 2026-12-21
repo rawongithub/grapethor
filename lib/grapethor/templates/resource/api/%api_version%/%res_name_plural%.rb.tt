@@ -1,7 +1,7 @@
 module API<%= api_version %>
-  class <%= res_name.classify.pluralize %> < Grape::API
+  class <%= res_name_class_plural %> < Grape::API
     rescue_from NotFoundError, ActiveRecord::RecordNotFound do |exception|
-      error!('<%= res_name.classify %> not found', 404)
+      error!('<%= res_name_class %> not found', 404)
     end
 
     rescue_from ActiveRecord::RecordInvalid do |exception|
@@ -25,28 +25,28 @@ module API<%= api_version %>
     end
 
 
-    resource :<%= res_name.pluralize %> do
-      # GET '<%= api_version%>/<%= res_name.pluralize %>'
-      desc 'Returns <%= res_name.pluralize %> list'
+    resource :<%= res_name_plural %> do
+      # GET '<%= api_version%>/<%= res_name_plural %>'
+      desc 'Returns <%= res_name_plural %> list'
       get do
-        present <%= res_name.classify %>.all, with: API::Entities::<%= res_name.classify %>
+        present <%= res_name_class %>.all, with: API::Entities::<%= res_name_class %>
       end
 
 
-      # GET '<%= api_version%>/<%= res_name.pluralize %>/:id'
+      # GET '<%= api_version%>/<%= res_name_plural %>/:id'
       desc 'Returns <%= res_name %> by id'
       params do
         requires :id, type: Integer
       end
       get ':id' do
-        <%= res_name %> = <%= res_name.classify %>.find(params[:id])
+        <%= res_name %> = <%= res_name_class %>.find(params[:id])
         raise NotFoundError if <%= res_name %>.nil?
 
-        present <%= res_name %>, with: API::Entities::<%= res_name.classify %>
+        present <%= res_name %>, with: API::Entities::<%= res_name_class %>
       end
 
 
-      # POST '<%= api_version%>/<%= res_name.pluralize %>'
+      # POST '<%= api_version%>/<%= res_name_plural %>'
       desc 'Creates new <%= res_name %>'
 <% unless res_attrs.empty? -%>
       params do
@@ -56,14 +56,14 @@ module API<%= api_version %>
       end
 <% end -%>
       post do
-        <%= res_name %> = <%= res_name.classify %>.new(<%= res_name %>_params(params))
+        <%= res_name %> = <%= res_name_class %>.new(<%= res_name %>_params(params))
         <%= res_name %>.save!
 
-        present <%= res_name %>, with: API::Entities::<%= res_name.classify %>
+        present <%= res_name %>, with: API::Entities::<%= res_name_class %>
       end
 
 
-      # PUT '<%= api_version%>/<%= res_name.pluralize %>/:id'
+      # PUT '<%= api_version%>/<%= res_name_plural %>/:id'
       desc 'Updates <%= res_name %>'
       params do
         requires :id, type: Integer
@@ -72,20 +72,20 @@ module API<%= api_version %>
 <% end -%>
       end
       put ':id' do
-        <%= res_name %> = <%= res_name.classify %>.find(params[:id])
+        <%= res_name %> = <%= res_name_class %>.find(params[:id])
         <%= res_name %>.update!(<%= res_name %>_params(params))
 
         return_no_content_status
       end
 
 
-      # DELETE '<%= api_version%>/<%= res_name.pluralize %>/:id'
+      # DELETE '<%= api_version%>/<%= res_name_plural %>/:id'
       desc 'Deletes <%= res_name %>'
       params do
         requires :id, type: Integer
       end
       delete ':id' do
-        <%= res_name %> = <%= res_name.classify %>.find(params[:id])
+        <%= res_name %> = <%= res_name_class %>.find(params[:id])
         <%= res_name %>.destroy!
 
         return_no_content_status

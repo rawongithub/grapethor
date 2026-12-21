@@ -26,5 +26,9 @@ namespace :db do
 end
 <% end -%>
 
+task :environment do
+  require_relative "config/environment"
+end
+
 #Load tasks
 Dir.glob('lib/tasks/*.rake').each { |task| load task }

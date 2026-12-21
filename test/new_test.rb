@@ -22,12 +22,12 @@ describe Grapethor::New do
 
 
   it 'executes "new" command' do
-    out = File.read("#{@test_dir}/outputs/new.out")
+    out = File.read("#{@test_dir}/outputs/new.out").sub("RUBY_VERSION", RUBY_VERSION)
     cmd = capture_subprocess_io do
       ::Grapethor::CLI.start %W[ new #{@app_name} ]
     end.join('')
 
-    assert_equal out, cmd
+    assert_equal out, cmd.gsub(" => ", "=>")
   end
 
 

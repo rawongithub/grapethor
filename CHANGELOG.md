@@ -5,7 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/) and this project adheres to [Semantic Versioning](http://semver.org/).
 
 
-## [Unreleased]
+## [0.3.0] - Unreleased
+
+- Require Ruby 3.3.1 or later and replace the generator's ActiveSupport dependency with dry-inflector.
+- Default to Puma and generate Rack 3, Grape 4 and ActiveRecord 8.1 applications. Thin remains available.
+- Fix generated CRUD tests, migrations, Swagger UI routing and Docker Compose database settings.
+- Replace Travis CI with GitHub Actions and add weekly Dependabot checks.
 
 ## [0.2.3] - 2020-03-08
 ### Added

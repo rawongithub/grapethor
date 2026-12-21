@@ -5,23 +5,13 @@ default: &default
 
 local: &local
   <<: *default
-<% if app_docker? -%>
-  username: postgres
-  password:
-  host: db
-<% else -%>
-  username: <%= app_name.downcase %>
-  password: <%= app_name.downcase %>
-  host: localhost
-<% end -%>
+  username: <%%= ENV.fetch('DB_USER', ENV['USER']).to_s.inspect %>
+  password: <%%= ENV['DB_PASSWORD'].to_s.inspect %>
+  host: <%%= ENV.fetch('DB_HOST', 'localhost').inspect %>
 
 remote: &remote
-  <<: *default
-  database: <%%= ENV['DB'] %%>
-  username: <%%= ENV['DB_USER'] %%>
-  password: <%%= ENV['DB_PASSWORD'] %%>
-  host: <%%= ENV['DB_HOST'] %%>
-  pool: 5
+  <<: *local
+  database: <%%= ENV['DB'].to_s.inspect %>
 
 development:
   <<: *local

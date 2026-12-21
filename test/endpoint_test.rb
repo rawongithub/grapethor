@@ -27,7 +27,7 @@ describe Grapethor::Endpoint do
       system "#{@grapethor_exe} endpoint #{@endpoint_resource} -v nonexistent"
     end.join('')
 
-    assert_equal out, cmd
+    assert_equal out, cmd.gsub(" => ", "=>")
   end
 
 
@@ -45,7 +45,7 @@ describe Grapethor::Endpoint do
       end
     end.join('')
 
-    assert_equal out, cmd
+    assert_equal out, cmd.gsub(" => ", "=>")
   end
 
 

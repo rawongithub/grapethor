@@ -57,7 +57,7 @@ module Grapethor
 
     class_option :server,    aliases: '-s',
                              type: :string,
-                             default: 'thin',
+                             default: 'puma',
                              enum: %w[thin puma],
                              desc: 'Preconfigure web server'
 

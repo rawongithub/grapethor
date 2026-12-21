@@ -1,6 +1,6 @@
 require_relative '../../spec_helper'
 
-describe API<%= api_version %>::<%= end_resource.classify.pluralize %> do
+describe API<%= api_version %>::<%= end_resource_class_plural %> do
   include Rack::Test::Methods
 
   def app

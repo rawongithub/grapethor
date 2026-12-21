@@ -9,6 +9,7 @@ Bundler.require :default, ENV['RACK_ENV']
 
 <% if app_orm == 'activerecord' -%>
 OTR::ActiveRecord.configure_from_file! "config/database.yml"
+OTR::ActiveRecord.establish_connection!
 <% end -%>
 
 require_rel '../app'

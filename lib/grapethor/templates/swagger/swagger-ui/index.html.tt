@@ -39,7 +39,7 @@
     window.onload = function() {
       // Begin Swagger UI call region
       const ui = SwaggerUIBundle({
-        url: "http://localhost:9292/<%= app_prefix %>/swagger_doc",
+        url: "<%= File.join("/", app_prefix, "swagger_doc") %>",
         dom_id: '#swagger-ui',
         deepLinking: true,
         presets: [
