@@ -1,0 +1,67 @@
+name: CI
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        ruby: ['3.3', '3.4', '4.0']
+    steps:
+      - uses: actions/checkout@v6
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: ${{ matrix.ruby }}
+          bundler: 2.7.2
+          bundler-cache: true
+      - run: bundle exec rake test
+      - if: matrix.ruby == '3.4'
+        run: |
+          bundle exec rubocop --only Lint,Security
+          bundle exec bundle-audit check --update
+
+  generated-app:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - framework: minitest
+            server: puma
+          - framework: rspec
+            server: thin
+    steps:
+      - uses: actions/checkout@v6
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.4'
+          bundler: 2.7.2
+      - run: BUNDLE_FROZEN=true bundle install
+      - run: bundle exec bundle-audit update
+      - run: bash test/smoke.sh ${{ matrix.framework }} ${{ matrix.server }}
+
+  compose:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        database: [sqlite, postgresql, mysql]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.4'
+          bundler-cache: true
+      - name: Generate and start application
+        run: |
+          bundle exec exe/grapethor new sample --db ${{ matrix.database }}
+          bundle exec exe/grapethor api v1 -p sample
+          bundle exec exe/grapethor resource people -a name:string -p sample
+          cd sample
+          export DB_PASSWORD="$(openssl rand -hex 20)"
+          trap 'docker compose down -v' EXIT
+          docker compose build
+          docker compose run --rm app bundle exec rake db:migrate
+          docker compose up -d
+          curl --retry 10 --retry-all-errors --retry-delay 2 -fsS http://127.0.0.1:9292/api/v1/people
