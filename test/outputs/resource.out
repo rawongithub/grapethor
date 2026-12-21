@@ -7,7 +7,7 @@ options: {"path"=>".", "version"=>"test1", "attrs"=>{}}
       create  api/test1/things.rb
       create  api/entities/thing.rb
       create  app/models/thing.rb
-      create  db/migrations/20190324221801_create_things.rb
+      create  db/migrations/MIGRATION_FILENAME
        exist  
       create  test/api/test1/things_test.rb
       create  test/fixtures/things.yml
