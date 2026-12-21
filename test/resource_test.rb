@@ -41,15 +41,15 @@ describe Grapethor::Resource do
     end
     cmd = capture_subprocess_io do
       Dir.chdir(@app_name) do
-        stub_time = Time.new(2019, 03, 24, 22, 18, 01)
-        Time.stub :now, stub_time do
-          ::Grapethor::CLI.start %W[ resource #{@resource_name} -v #{@api_version} ]
-        end
-
+        ::Grapethor::CLI.start %W[ resource #{@resource_name} -v #{@api_version} ]
       end
     end.join('')
 
-    assert_equal out, cmd.gsub(" => ", "=>")
+    migrations = Dir.glob("#{@app_name}/db/migrations/*_create_things.rb")
+    assert_equal 1, migrations.size
+    filename = File.basename(migrations.first)
+    assert_match(/\A\d{14}_create_things\.rb\z/, filename)
+    assert_equal out.sub("MIGRATION_FILENAME", filename), cmd.gsub(" => ", "=>")
   end
 
 

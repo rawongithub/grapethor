@@ -15,12 +15,15 @@ GEM
     bundler-audit (0.9.3)
       bundler (>= 1.2.0)
       thor (~> 1.0)
+    drb (2.3.0)
     dry-inflector (1.3.1)
     json (3.3.1)
     language_server-protocol (3.17.0.6)
     lint_roller (1.1.0)
     logger (1.7.0)
-    minitest (5.27.0)
+    minitest (6.1.0)
+      drb (~> 2.0)
+      prism (>= 1.5, < 3)
     minitest-reporters (1.8.0)
       ansi
       builder
@@ -66,7 +69,7 @@ PLATFORMS
 DEPENDENCIES
   bundler-audit
   grapethor!
-  minitest (~> 5.11)
+  minitest (~> 6.1)
   minitest-reporters (~> 1.3)
   rake (~> 13.0)
   rubocop (~> 1.0)
