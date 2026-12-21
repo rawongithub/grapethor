@@ -3,5 +3,5 @@
 /doc/
 /pkg/
 /tmp/
-/config/database.yml
 *.swp
+db/*.sqlite3*

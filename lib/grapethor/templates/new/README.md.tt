@@ -1,136 +1,45 @@
 # <%= app_name %>
 
-## Introduction
-
-<%= app_name %> information
-
-## Dependencies
-
-- Ruby <%= app_ruby %>
-
-## Installation
-
-Clone poject
-
-Run the setup script:
-
- ```
- $ bin/setup
- ```
-
-Run application:
-
- ```
- $ bin/server
- ```
-
-## Console
-
-To use console, run the following command:
-
-```
-$ bin/console
-```
-
-## Tests
-
-To execute tests, run the following command:
-
-```
-$ bundle exec rake test
-```
-
-## Routes
-
-To show the application routes, run the following command:
-
-```
-$ bundle exec rake routes
-```
-
-<% if app_swagger? -%>
-## Swagger Documentation
-
-To access swagger documentation, enter the root application address in the browser:
-
-```
-http://localhost:9292
-```
+Use Ruby <%= app_ruby %> and Bundler.
+<% unless app_db == 'sqlite' -%>
+Create the development and test databases listed in `config/database.yml` and set `DB_HOST`, `DB_USER` and `DB_PASSWORD` for your local database server.
 <% end -%>
 
+## Run locally
+
+```sh
+bin/setup
+bundle exec rake db:migrate
+bin/server
+```
+
+The server listens on http://127.0.0.1:9292.
+<% if app_swagger? -%>
+Open [Swagger UI](http://127.0.0.1:9292/swagger/) for the API documentation.
+<% end -%>
+
+Use `bin/console` for an interactive session and `bundle exec rake routes` to list routes.
+
+## Test
+
+```sh
+RACK_ENV=test bundle exec rake db:migrate
+bundle exec rake <%= rspec? ? "spec" : "test" %>
+```
 <% if app_docker? -%>
-## Docker
 
-Install Docker and Docker-Compose
+## Docker Compose
 
-Clone the project
-
-Build the local Dockerfile
-
-```
-$ docker-compose build
-```
-
-Setup the application:
-
- ```
-$ docker-compose run app bundle exec bin/setup
- ```
-
-Initialize database
-
-```
-$ docker-compose run app bundle exec rake [db:drop] db:create db:migrate db:seed
+<% unless app_db == 'sqlite' -%>
+Set `DB_PASSWORD` in your shell before starting Compose. Keep the same password when reusing the database volume.
+<% end -%>
+```sh
+docker compose build
+docker compose run --rm app bundle exec rake db:migrate
+docker compose up
 ```
 
-Get the application cluster running (`-d` - in the background)
-
-```
-$ docker-compose up -d
-```
-
-Enter application console (within running `app` container)
-
-```
-$ docker-compose exec app bundle exec bin/console
-```
-
-Run the test suite
-
-```
-docker-compose exec app bundle exec rake db:setup
-docker-compose exec app bundle exec rake test
-```
-
-Inspect logs:
-
-```
-$ docker-compose logs -f
-```
-
-Restart the cluster
-
-```
-$ docker-compose restart
-```
-
-Stop (but not destroy) the cluster
-
-```
-$ docker-compose stop
-```
-
-Start (a stopped) cluster
-
-```
-$ docker-compose start
-```
-
-Destroy the cluster (usefull if config or state gets messed up)
-
-```
-$ docker-compose down
-```
+Run `docker compose down` to stop the services.
 <% end -%>
 
 ## License

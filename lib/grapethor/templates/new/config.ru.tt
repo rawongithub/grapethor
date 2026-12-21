@@ -11,9 +11,11 @@ use Rack::Cors do
   end
 end
 
-use Rack::Static,
-  root: File.expand_path('./swagger-ui', __dir__),
-  urls: ["/swagger"],
-  index: 'index.html'
+<% if app_swagger? -%>
+map '/swagger' do
+  use Rack::Static, root: File.expand_path('swagger-ui', __dir__), urls: ['/'], index: 'index.html'
+  run ->(_) { [404, {}, []] }
+end
 
+<% end -%>
 run API::Base
