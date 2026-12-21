@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/) and this project adheres to [Semantic Versioning](http://semver.org/).
 
 
-## [0.3.0] - Unreleased
+## [0.3.0] - 2026-12-21
 
 - Require Ruby 3.3.1 or later and replace the generator's ActiveSupport dependency with dry-inflector.
 - Default to Puma and generate Rack 3, Grape 4 and ActiveRecord 8.1 applications. Thin remains available.
