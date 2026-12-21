@@ -1,7 +1,5 @@
 [![Gem Version](https://badge.fury.io/rb/grapethor.svg)](https://badge.fury.io/rb/grapethor)
-[![Build Status](https://travis-ci.org/rawongithub/grapethor.svg?branch=master)](https://travis-ci.org/rawongithub/grapethor)
-[![Maintainability](https://api.codeclimate.com/v1/badges/15145f8728d14b65b42c/maintainability)](https://codeclimate.com/github/rawongithub/grapethor/maintainability)
-[![Test Coverage](https://api.codeclimate.com/v1/badges/15145f8728d14b65b42c/test_coverage)](https://codeclimate.com/github/rawongithub/grapethor/test_coverage)
+[![CI](https://github.com/rawongithub/grapethor/actions/workflows/ci.yml/badge.svg)](https://github.com/rawongithub/grapethor/actions/workflows/ci.yml)
 
 # GrapeThor
 
@@ -9,7 +7,8 @@ Grape REST-like API generator based on Thor.
 
 ## Installation
 
-Install it yourself as:
+Version 0.3.0 requires Ruby 3.3.1 or later. New applications use the running Ruby version and default to Puma and SQLite.
+
 ```
 gem install grapethor
 ```
@@ -49,7 +48,7 @@ Options:
                                    # Default: activerecord
                                    # Possible values: activerecord
   -s, [--server=SERVER]            # Preconfigure web server
-                                   # Default: thin
+                                   # Default: puma
                                    # Possible values: thin, puma
   -t, [--test=TEST]                # Use specific test framework
                                    # Default: minitest
@@ -61,7 +60,7 @@ Options:
                                    # Possible values: mit, apache2, freebsd, newbsd, gpl2, gpl3, mpl2, cddl1, epl1
   -c, [--copyright=COPYRIGHT]      # Add copyright information within license file
   -r, [--ruby=RUBY]                # Ruby version for application
-                                   # Default: 2.5.3 (current ruby version)
+                                   # Default: current Ruby version
       [--swagger], [--no-swagger]  # Generate swagger documentation and install swagger-ui
                                    # Default: true
 ```
@@ -151,7 +150,20 @@ This command may be also used for an addition into existing RESOURCE CRUD.
 
 ## Development
 
-After checking out the repo, run `bin/setup` to install dependencies. Then, run `rake test` to run the tests. You can also run `bin/console` for an interactive prompt that will allow you to experiment.
+The repository pins Ruby 3.4.13 in `.tool-versions`. With mise installed, run the following commands from the repository root.
+
+```sh
+mise install
+gem install bundler -v 2.7.2
+bundle install
+bundle exec rake test
+bundle exec rubocop --only Lint,Security
+bundle exec bundle-audit check --update
+bash test/smoke.sh minitest puma
+bash test/smoke.sh rspec thin
+```
+
+Each smoke test builds and installs the gem in a temporary directory, generates a SQLite application, installs its dependencies, runs migrations and tests, then checks the HTTP server on port 19292. CI also runs Docker Compose with SQLite, PostgreSQL and MySQL.
 
 To install this gem onto your local machine, run `bundle exec rake install`. To release a new version, update the version number in `version.rb`, and then run `bundle exec rake release`, which will create a git tag for the version, push git commits and tags, and push the `.gem` file to [rubygems.org](https://rubygems.org).
 
