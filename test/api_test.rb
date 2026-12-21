@@ -27,7 +27,7 @@ describe Grapethor::Api do
       system "#{@grapethor_exe} api #{@api_version}"
     end.join('')
 
-    assert_equal out, cmd
+    assert_equal out, cmd.gsub(" => ", "=>")
   end
 
 
@@ -42,7 +42,7 @@ describe Grapethor::Api do
       end
     end.join('')
 
-    assert_equal out, cmd
+    assert_equal out, cmd.gsub(" => ", "=>")
   end
 
 

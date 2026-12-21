@@ -1,5 +1,4 @@
 require 'thor/group'
-require 'active_support/inflector'
 
 module Grapethor
   class Endpoint < Thor::Group
@@ -71,8 +70,8 @@ module Grapethor
 
 
     def parse_args_and_opts
-      @end_resource          = resource.downcase.singularize
-      @end_name              = name.downcase.singularize
+      @end_resource          = inflector.singularize(resource.downcase)
+      @end_name              = inflector.singularize(name.downcase)
       @end_method            = options[:method].upcase
       @end_params            = options[:params]
       @end_query             = options[:query].map { |k, v| [k, v.downcase] }.to_h
@@ -107,10 +106,10 @@ module Grapethor
 
         insert_into_file "#{app_path}/api/#{api_version}/#{end_resource_plural}.rb",
                          end_content,
-                         after: "resource :#{end_resource.pluralize} do\n"
+                         after: "resource :#{end_resource_plural} do\n"
 
         insert_into_file "#{app_path}/api/#{api_version}/base.rb",
-                         "\s\s\s\smount API#{api_version}::#{end_resource.classify.pluralize}\n",
+                         "\s\s\s\smount API#{api_version}::#{end_resource_class_plural}\n",
                          before: "\s\s\s\s# mount API#{api_version}::<ResourceOrEndpointClass>\n"
 
         unless File.exist?("#{app_path}/#{test_dirname}/api/#{api_version}/#{end_resource_plural}_#{test_dirname}.rb")
@@ -128,7 +127,7 @@ module Grapethor
 
     def prepare_request_path
       req_path = []
-      end_params.each { |k, v| req_path << ":#{k}" } unless end_params.empty?
+      end_params.each { |k, _v| req_path << ":#{k}" } unless end_params.empty?
       req_path << "#{end_name}" unless end_name.empty?
       @request_path = req_path.join('/')
     end
@@ -136,7 +135,7 @@ module Grapethor
 
     def prepare_request_path_sample
       req_path_sample = []
-      end_params.each { |k,v| req_path_sample << sample_value(v, true) } unless end_params.empty?
+      end_params.each { |_k,v| req_path_sample << sample_value(v, true) } unless end_params.empty?
       req_path_sample << "#{end_name}" unless end_name.empty?
       @request_path_sample = req_path_sample.join('/')
     end
@@ -150,19 +149,27 @@ module Grapethor
     def end_content
       erb_file = File.join(__dir__, "../templates/endpoint.rb.erb")
       erb_templates = File.read(erb_file)
-      ERB.new(erb_templates, nil, '-').result(binding)
+      ERB.new(erb_templates, trim_mode: '-').result(binding)
     end
 
 
     def end_test_content
       erb_file = File.join(__dir__, "../templates/endpoint_#{app_test_framework}.rb.erb")
       erb_templates = File.read(erb_file)
-      ERB.new(erb_templates, nil, '-').result(binding)
+      ERB.new(erb_templates, trim_mode: '-').result(binding)
     end
 
 
+    def end_resource_class
+      inflector.classify(end_resource)
+    end
+
+    def end_resource_class_plural
+      inflector.pluralize(end_resource_class)
+    end
+
     def end_resource_plural
-      end_resource.pluralize
+      inflector.pluralize(end_resource)
     end
 
 
@@ -173,19 +180,5 @@ module Grapethor
     def app_orm
       @app_orm ||= config_filename(@app_path)['app_orm']
     end
-
-
-    def param_to_type(param)
-      ATTRS_MAP.dig(app_orm.to_sym, param.to_sym, :type) || 'Unknown'
-    end
-
-    def sample_value(param, path=false)
-      val = ATTRS_MAP.dig(app_orm.to_sym, param.to_sym, :sample)
-      if path && val.respond_to?(:tr!)
-        val.tr!("'", "")
-      end
-      val || 'unknown'
-    end
-
   end
 end

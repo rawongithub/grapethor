@@ -1,4 +1,5 @@
-require 'bigdecimal'
+require 'dry/inflector'
+require 'yaml'
 require 'date'
 
 module Grapethor
@@ -30,7 +31,7 @@ module Grapethor
         },
         decimal: {
           type: 'BigDecimal',
-          sample: BigDecimal(123.45, 2)
+          sample: 123.45
         },
         float: {
           type: 'Float',
@@ -67,6 +68,26 @@ module Grapethor
 
 
     private
+
+    def param_to_type(param)
+      ATTRS_MAP.dig(app_orm.to_sym, param.to_sym, :type) || 'Unknown'
+    end
+
+    def sample_value(param, path = false)
+      value = ATTRS_MAP.dig(app_orm.to_sym, param.to_sym, :sample) || 'unknown'
+      return value.to_s if path
+
+      case value
+      when DateTime then "DateTime.parse(#{value.to_s.inspect})"
+      when Date then "Date.parse(#{value.to_s.inspect})"
+      when Time then "Time.at(#{value.to_i})"
+      else value.inspect
+      end
+    end
+
+    def inflector
+      @inflector ||= Dry::Inflector.new
+    end
 
     def alert(msg, color='red')
       say "\n#{msg}\n\n", color.to_sym

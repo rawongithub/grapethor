@@ -1,5 +1,5 @@
 module API<%= api_version %>
-  class <%= end_resource.classify.pluralize %> < Grape::API
+  class <%= end_resource_class_plural %> < Grape::API
 
     # helpers do
     #   def grape(rator)
@@ -8,7 +8,7 @@ module API<%= api_version %>
     # end
 
 
-    resource :<%= end_resource.pluralize %> do
+    resource :<%= end_resource_plural %> do
     end
   end
 end

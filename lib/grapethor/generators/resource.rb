@@ -1,5 +1,4 @@
 require 'thor/group'
-require 'active_support/inflector'
 
 module Grapethor
   class Resource < Thor::Group
@@ -45,8 +44,8 @@ module Grapethor
 
 
     def parse_args_and_opts
-      @res_name    = name.downcase.singularize
-      @res_attrs   = options[:attrs].delete_if { |k, v| k == 'id' }.map { |k, v| [k, v.downcase] }.to_h
+      @res_name    = inflector.singularize(name.downcase)
+      @res_attrs   = options[:attrs].reject { |k, _v| k == 'id' }.map { |k, v| [k, v.downcase] }.to_h
       @api_version = options[:version].downcase
       @app_path    = options[:path]
     end
@@ -66,7 +65,7 @@ module Grapethor
         directory "templates/resource_#{app_test_framework}", "#{app_path}"
 
         insert_into_file "#{app_path}/api/#{api_version}/base.rb",
-                         "\s\s\s\smount API#{api_version}::#{res_name.classify.pluralize}\n",
+                         "\s\s\s\smount API#{api_version}::#{res_name_class_plural}\n",
                          before: "\s\s\s\s# mount API#{api_version}::<ResourceOrEndpointClass>\n"
       end
     end
@@ -80,12 +79,20 @@ module Grapethor
 
 
     def res_migration
-      "#{Time.now.strftime("%Y%m%d%H%M%S")}_create_#{res_name.pluralize}"
+      "#{Time.now.strftime("%Y%m%d%H%M%S")}_create_#{res_name_plural}"
     end
 
 
+    def res_name_class
+      inflector.classify(res_name)
+    end
+
+    def res_name_class_plural
+      inflector.pluralize(res_name_class)
+    end
+
     def res_name_plural
-      res_name.pluralize
+      inflector.pluralize(res_name)
     end
 
 
@@ -102,20 +109,5 @@ module Grapethor
     def app_orm
       @app_orm ||= config_filename(@app_path)['app_orm']
     end
-
-
-    def param_to_type(param)
-      ATTRS_MAP.dig(app_orm.to_sym, param.to_sym, :type) || 'Unknown'
-    end
-
-
-    def sample_value(param, path=false)
-      val = ATTRS_MAP.dig(app_orm.to_sym, param.to_sym, :sample)
-      if path && val.respond_to?(:tr!)
-        val.tr!("'", "")
-      end
-      val || 'unknown'
-    end
-
   end
 end

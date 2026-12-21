@@ -1,6 +1,6 @@
 module API
   module Entities
-    class <%= res_name.classify %> < Grape::Entity
+    class <%= res_name_class %> < Grape::Entity
       expose :id
 <% res_attrs.each_key do |name| -%>
       expose :<%= name %>

@@ -1,6 +1,6 @@
 require_relative '../../test_helper'
 
-class API<%= api_version %><%= end_resource.classify.pluralize %>Test < API<%= api_version %>TestCase
+class API<%= api_version %><%= end_resource_class_plural %>Test < API<%= api_version %>TestCase
   def setup
     super
   end

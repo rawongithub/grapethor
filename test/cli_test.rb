@@ -1,5 +1,4 @@
 require "test_helper"
-require "active_support/core_ext/string/filters"
 
 describe Grapethor::CLI do
 
@@ -45,15 +44,12 @@ describe Grapethor::CLI do
         ::Grapethor::CLI.start %w[ help ]
       end.join('')
 
-      out_truncated = out.split("\n").map!{|s| s.truncate(80, omission: '...')}
-      cmd_truncated = cmd.split("\n").map!{|s| s.truncate(80, omission: '...')}
-
-      assert_equal out_truncated, cmd_truncated
+      assert_equal out, cmd
     end
 
 
     it 'executes "help new" command' do
-      out = File.read("#{@test_dir}/outputs/help_new.out")
+      out = File.read("#{@test_dir}/outputs/help_new.out").sub("RUBY_VERSION", RUBY_VERSION)
       cmd = capture_subprocess_io do
         ::Grapethor::CLI.start %w[ help new ]
       end.join('')

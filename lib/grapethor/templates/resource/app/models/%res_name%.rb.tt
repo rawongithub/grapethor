@@ -1,4 +1,4 @@
-class <%= res_name.classify %> < ActiveRecord::Base
+class <%= res_name_class %> < ActiveRecord::Base
 <% res_attrs.each_key do |name| -%>
   # validates :<%= name %>, presence: true
 <% end -%>

@@ -1,9 +1,9 @@
 require_relative '../test_helper'
 
-class <%= res_name.classify %>Test < TestCase
+class <%= res_name_class %>Test < TestCase
   def setup
     super
-    @<%= res_name %> = <%= res_name.pluralize %>(:one)
+    @<%= res_name %> = <%= res_name_plural %>(:one)
   end
 
   def teardown
